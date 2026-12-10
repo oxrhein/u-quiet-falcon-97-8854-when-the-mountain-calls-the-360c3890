@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBERHOLD — When the Mountain Calls: The ASCII Roguelike</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0f14; color: #c9d1d9;
+    font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
+  #banner { padding: 6px 14px; font-size: 14px; font-weight: bold; color: #ffb454; background: #2a1a08;
+    min-height: 18px; letter-spacing: 0.5px; }
+  #wrap { display: flex; height: calc(100% - 30px); }
+  #left { flex: 1; padding: 10px 12px; display: flex; flex-direction: column; }
+  #map { font-size: 16px; line-height: 19px; letter-spacing: 1px; white-space: pre; margin: 0;
+    background: #10131a; padding: 8px; border: 1px solid #2a3140; width: fit-content; }
+  #map .wall { color: #565f73; }
+  #map .floor { color: #6b7688; }
+  #map .dark { color: #7b5ea7; }
+  #map .chasm { color: #4f9fd8; }
+  #map .door { color: #ff9f43; font-weight: bold; }
+  #map .rubble { color: #a9805a; }
+  #map .player { color: #ffd700; font-weight: bold; }
+  #map .foe { color: #ff6b6b; font-weight: bold; }
+  #map .boss { color: #ff2e88; font-weight: bold; }
+  #map .gear { color: #4fd8d8; font-weight: bold; }
+  #map .relic { color: #ffd700; }
+  #map .potion { color: #7ee081; }
+  #map .stone { color: #c77dff; font-weight: bold; }
+  #map .clue { color: #ffe66d; font-weight: bold; }
+  #map .stairs { color: #ffffff; font-weight: bold; }
+  #map .shrine { color: #ff7edb; font-weight: bold; }
+  #log { margin-top: 10px; font-size: 13px; line-height: 1.5; color: #9aa7bd; max-width: 760px; }
+  #log div:first-child { color: #e6edf3; }
+  #panel { width: 430px; padding: 12px 16px; background: #12151d; border-left: 1px solid #2a3140;
+    font-size: 14px; line-height: 1.55; overflow-y: auto; }
+  #panel h1 { margin: 0 0 2px; font-size: 26px; letter-spacing: 3px; color: #ffb454; }
+  #panel .sub { color: #8a94a6; font-size: 12px; margin-bottom: 12px; }
+  #panel .row { margin: 7px 0; }
+  #panel .row b { color: #ffd700; }
+  #panel .hp { margin: 10px 0; padding: 6px 8px; background: #1c2333; border: 1px solid #2a3140; }
+  #panel .hint { margin-top: 12px; font-size: 12px; color: #8a94a6; }
+  #panel .credit { margin-top: 14px; font-size: 11px; color: #5c6678; }
+  #end { display: none; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    background: #141821; border: 2px solid #ffb454; padding: 26px 34px; text-align: center; z-index: 20; }
+  #end h2 { margin: 0 0 8px; color: #ffb454; letter-spacing: 2px; }
+  #end .outcome { font-weight: bold; color: #e6edf3; margin-bottom: 6px; }
+  #end .again { margin-top: 12px; font-size: 12px; color: #8a94a6; }
+  #title { position: fixed; inset: 0; background: rgba(13, 15, 20, 0.96); z-index: 30;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  #title h1 { font-size: 44px; letter-spacing: 8px; color: #ffb454; margin: 0; }
+  #title .tag { color: #c9d1d9; margin: 6px 0 18px; }
+  #title p { max-width: 620px; line-height: 1.6; color: #9aa7bd; }
+  #title p b { color: #ffd700; }
+  #title .press { color: #ffd700; font-weight: bold; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="banner"></div>
+<div id="wrap">
+  <div id="left">
+    <pre id="map" aria-label="The mountain pass, drawn in ASCII"></pre>
+    <div id="log" aria-live="polite"></div>
+  </div>
+  <div id="panel"></div>
+</div>
+<div id="end"></div>
+<div id="title"></div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
